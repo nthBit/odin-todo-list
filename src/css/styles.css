@@ -24,12 +24,20 @@ body {
     width: 300px;
 }
 
+#navbar:hover {
+    border: #7aa2f7 solid 2px;
+}
+
 #projects {
     background-color: #1a1b26;
     border: 2px solid #32344a;
     margin: 10px 10px 10px 0px;
     height: calc(100vh - 20px);
-    width: 1000px;
+    width: 900px;
+}
+
+#projects:hover {
+    border: #7aa2f7 solid 2px;
 }
 
 #todos {
@@ -37,5 +45,9 @@ body {
     border: 2px solid #32344a;
     margin: 10px 10px 10px 0px;
     height: calc(100vh - 20px);
-    width: calc(100vw - 1300px);
+    width: calc(100vw - 1200px);
+}
+
+#todos:hover {
+    border: #7aa2f7 solid 2px;
 }

@@ -41,12 +41,16 @@
 #new-project {
     display: flex;
     align-items: center;
-    margin: 0px 20px 20px 20px;
+    margin: 0px 20px 20px 22px;
     gap: 15px;
 }
 
 #new-project p {
     color: #787c99;
+}
+
+#new-project > button:first-of-type {
+    margin-right: 2px;
 }
 
 #new-project button {

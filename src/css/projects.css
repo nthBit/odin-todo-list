@@ -2,7 +2,7 @@
     display: flex;
     align-items: center;
     justify-items: center;
-    margin: 49.5px 20px 10px 20px;
+    margin: 49.5px 20px 10px 40px;
     gap: 15px;
 }
 
@@ -13,18 +13,87 @@
     width: 15px;
 }
 
-#projects div p {
+.project-title {
     font-weight: 500;
     font-size: 1.9rem;
     color: #c0caf5;
 }
 
 #project-counter {
-    margin: 0px 20px 20px 50px;
+    margin: 0px 20px 30px 50px;
     font-size: 0.9rem;
     color: #787c99;
 }
 
 #bullet-point {
     font-size: 0.7rem;
+}
+
+.todo {
+    display: grid;
+    align-items: center;
+    grid-template: 40px / 5fr repeat(2, 1fr);
+    margin: 0px 60px 0px 60px;
+}
+
+.todo-colour {
+    border: #f7768e solid 2px;
+    border-radius: 4px;
+    height: 20px;
+    width: 20px;
+}
+
+.todo > div {
+    display: flex;
+    gap: 15px;
+}
+
+.todo > div > p:first-of-type {
+    font-size: 1rem;
+    color: #a9b1d6;
+}
+
+.todo > p:last-of-type {
+    font-family: "JetBrains Mono", monospace;
+    font-optical-sizing: auto;
+    font-weight: normal;
+    font-style: normal;
+    color: #f7768e;
+    font-size: 0.9rem;
+}
+
+.todo time {
+    justify-self: end;
+    font-family: "JetBrains Mono", monospace;
+    font-optical-sizing: auto;
+    font-weight: normal;
+    font-style: normal;
+    color: #787c99;
+    font-size: 0.9rem;
+}
+
+#new-todo {
+    display: flex;
+    align-items: center;
+    margin: 20px 0px 0px 66px;
+    gap: 15px;
+}
+
+#new-todo p {
+    color: #787c99;
+}
+
+#new-todo > button:first-of-type {
+    margin-right: 6px;
+}
+
+#new-todo button {
+    background-color: #1a1b26;
+    font-family: "Geist", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: normal;
+    font-style: normal;
+    font-size: 0.9rem;
+    color: #787c99;
+    border: none;
 }
