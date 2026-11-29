@@ -1,0 +1,108 @@
+#header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+}
+
+#header p {
+    font-family: "JetBrains Mono", monospace;
+    font-optical-sizing: auto;
+    font-weight: normal;
+    font-style: normal;
+    font-size: 0.8rem;
+    color: #787c99;
+}
+
+hr {
+    border: 1px solid #32344a;
+}
+
+#todo-title, 
+#todo-discription {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 20px 5px 20px;
+    gap: 8px;
+}
+
+#todo-title label, 
+#todo-discription label,
+#todo-date label,
+#todo-project label {
+    font-family: "JetBrains Mono", monospace;
+    font-optical-sizing: auto;
+    font-weight: normal;
+    font-style: normal;
+    font-size: 0.8rem;
+    color: #787c99;
+}
+
+#todo-title input:focus, 
+#todo-discription textarea:focus {
+    outline: none;
+}
+
+#todos input, 
+#todos textarea {
+    font-family: "Geist", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: normal;
+    font-style: normal;  
+}
+
+#todo-title input {
+    border: 2px solid #32344a;
+    background-color: #16161e;
+    border-radius: 5px;
+    font-size: 1.4rem;
+    color: #c0caf5;
+    padding: 15px;
+    height: 55px;
+}
+
+#todo-discription textarea {
+    border: 2px solid #32344a;
+    background-color: #16161e;
+    border-radius: 5px;
+    font-size: 1rem;
+    color: #c0caf5;
+    padding: 15px;
+    height: 75px;
+}
+
+#date-project {
+    display: flex;
+}
+
+#todo-date,
+#todo-project {
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    gap: 8px;
+}
+
+#todo-date {
+    padding: 20px 5px 5px 20px;
+}
+
+#todo-project {
+    padding: 20px 20px 5px 5px;
+}
+
+#todo-date input,
+#todo-project input {
+    border: 2px solid #32344a;
+    background-color: #16161e;
+    border-radius: 5px;
+    font-size: 1rem;
+    color: #c0caf5;
+    padding: 15px;
+    height: 45px;
+}
+
+#todo-date input::placeholder {
+    font-size: 1rem;
+    color: #444b6a;
+}

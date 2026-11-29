@@ -12,6 +12,7 @@
     <title>Document</title>
 </head>
 <body>
+
     <div id="navbar">
         <div>
             <h1>projects</h1>
@@ -30,7 +31,7 @@
         <div id="keybindings">
             <p>n new todo</p>
             <p>p new project</p>
-            <p>⌫ delete</p>
+            <p>d delete</p>
         </div>
     </div>
 
@@ -55,7 +56,39 @@
     </div>
 
     <div id="todos">
-
+        <div id="header">
+            <p>edit todo</p>
+            <p>esc</p>
+        </div>
+        <hr>
+        <form id="todo-form">
+            <div id="todo-title">
+                <label for="title">title</label>
+                <input type="text" id="title" name="title">
+            </div>
+            <div id="todo-discription">
+                <label for="discription">discription</label>
+                <textarea id="discription" name="discription" row="4" cols="40"></textarea>
+            </div>
+            <div id="date-project">
+                <div id="todo-date">
+                    <label for="date">due date</label>
+                    <input type="text" id="date" name="date" placeholder="dd-mm-yyyy" inputmode="numeric" maxlength="10">
+                </div>
+                <div id="todo-project">
+                    <label for="project">project</label>
+                    <input list="project-options" name="project" id="project">
+                    <datalist id="project-options">
+                        <option value="Edge">
+                        <option value="Firefox">
+                        <option value="Chrome">
+                        <option value="Opera">
+                        <option value="Safari">
+                    </datalist>
+                </div>
+            </div>
+        </form>
     </div>
+
 </body>
 </html>
