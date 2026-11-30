@@ -1,8 +1,12 @@
+/* ---------- Reset ---------- */
+
 * {
     box-sizing: border-box;
-    padding: 0;
     margin: 0;
+    padding: 0;
 }
+
+/* ---------- Page ---------- */
 
 body {
     display: flex;
@@ -13,44 +17,37 @@ body {
     font-style: normal;
 }
 
+/* ---------- Panels ---------- */
+
+#navbar,
+#projects,
+#todos {
+    height: calc(100vh - 20px);
+    border: 2px solid #32344a;
+    border-radius: 5px;
+    background-color: #1a1b26;
+}
+
+#navbar:hover,
+#projects:hover,
+#todos:hover {
+    border: 2px solid #7aa2f7;
+}
+
 #navbar {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background-color: #1a1b26;
-    border: 2px solid #32344a;
-    margin: 10px 10px 10px 10px;
-    height: calc(100vh - 20px);
-    border-radius: 5px;
     width: 300px;
-}
-
-#navbar:hover {
-    border: #7aa2f7 solid 2px;
+    margin: 10px;
 }
 
 #projects {
-    background-color: #1a1b26;
-    border: 2px solid #32344a;
-    margin: 10px 10px 10px 0px;
-    height: calc(100vh - 20px);
-    border-radius: 5px;
     width: 900px;
-}
-
-#projects:hover {
-    border: #7aa2f7 solid 2px;
+    margin: 10px 10px 10px 0;
 }
 
 #todos {
-    background-color: #1a1b26;
-    border: 2px solid #32344a;
-    margin: 10px 10px 10px 0px;
-    height: calc(100vh - 20px);
     width: calc(100vw - 1200px);
-    border-radius: 5px;
-}
-
-#todos:hover {
-    border: #7aa2f7 solid 2px;
+    margin: 10px 10px 10px 0;
 }

@@ -1,35 +1,15 @@
-#header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px;
-}
+/* ---------- Typography ---------- */
 
-#header p {
-    font-family: "JetBrains Mono", monospace;
-    font-optical-sizing: auto;
-    font-weight: normal;
-    font-style: normal;
-    font-size: 0.8rem;
-    color: #787c99;
-}
-
-hr {
-    border: 1px solid #32344a;
-}
-
-#todo-title, 
-#todo-discription {
-    display: flex;
-    flex-direction: column;
-    padding: 20px 20px 5px 20px;
-    gap: 8px;
-}
-
-#todo-title label, 
+#header p,
+#todo-title label,
 #todo-discription label,
 #todo-date label,
-#todo-project label {
+#todo-project label,
+#todo-notes label,
+#priority legend,
+#priority div label,
+#footer button,
+#footer div button {
     font-family: "JetBrains Mono", monospace;
     font-optical-sizing: auto;
     font-weight: normal;
@@ -38,37 +18,44 @@ hr {
     color: #787c99;
 }
 
-#todo-title input:focus, 
-#todo-discription textarea:focus {
-    outline: none;
-}
-
-#todos input, 
+#todos input,
 #todos textarea {
     font-family: "Geist", sans-serif;
     font-optical-sizing: auto;
     font-weight: normal;
-    font-style: normal;  
+    font-style: normal;
 }
 
-#todo-title input {
-    border: 2px solid #32344a;
-    background-color: #16161e;
-    border-radius: 5px;
-    font-size: 1.4rem;
-    color: #c0caf5;
-    padding: 15px;
-    height: 55px;
+/* ---------- Header ---------- */
+
+#header {
+    border-bottom: 1px solid #32344a;
 }
 
-#todo-discription textarea {
-    border: 2px solid #32344a;
-    background-color: #16161e;
-    border-radius: 5px;
-    font-size: 1rem;
-    color: #c0caf5;
-    padding: 15px;
-    height: 75px;
+/* ---------- Field layout ---------- */
+
+#header, 
+#footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+#todos {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#todo-title,
+#todo-discription,
+#todo-notes,
+#priority {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 20px 5px 20px;
 }
 
 #date-project {
@@ -79,8 +66,8 @@ hr {
 #todo-project {
     display: flex;
     flex-direction: column;
-    width: 50%;
     gap: 8px;
+    width: 50%;
 }
 
 #todo-date {
@@ -91,18 +78,129 @@ hr {
     padding: 20px 20px 5px 5px;
 }
 
+/* ---------- Inputs ---------- */
+
+#todo-title input,
+#todo-discription textarea,
+#todo-notes textarea,
 #todo-date input,
 #todo-project input {
     border: 2px solid #32344a;
-    background-color: #16161e;
     border-radius: 5px;
-    font-size: 1rem;
+    background-color: #16161e;
     color: #c0caf5;
     padding: 15px;
+}
+
+#todo-title input {
+    font-size: 1.4rem;
+    height: 55px;
+}
+
+#todo-discription textarea,
+#todo-notes textarea {
+    font-size: 0.9rem;
+}
+
+#todo-date input,
+#todo-project input {
+    font-size: 1rem;
     height: 45px;
+}
+
+#todo-title input:focus,
+#todo-discription textarea:focus,
+#todo-notes textarea:focus {
+    outline: none;
 }
 
 #todo-date input::placeholder {
     font-size: 1rem;
     color: #444b6a;
+}
+
+/* ---------- Priority ---------- */
+
+#priority {
+    border: none;
+}
+
+#priority legend {
+    float: left;
+}
+
+#priority div {
+    display: flex;
+    gap: 4px;
+}
+
+#priority div label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: calc(100% / 3);
+    height: 35px;
+    border: 2px solid #32344a;
+    border-radius: 5px;
+    background-color: #16161e;
+}
+
+#priority input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#low-button:hover,
+#low-button:has(+ #low:checked) {
+    border: 2px solid #9ece6a;
+    background-color: #9ece6a20;
+    color: #9ece6a;
+}
+
+#medium-button:hover,
+#medium-button:has(+ #medium:checked) {
+    border: 2px solid #e0af68;
+    background-color: #e0af6820;
+    color: #e0af68;
+}
+
+#high-button:hover,
+#high-button:has(+ #high:checked) {
+    border: 2px solid #f7768e;
+    background-color: #f7768e20;
+    color: #f7768e;
+}
+
+/* ---------- Footer ---------- */
+
+#footer {
+    border-top: 1px solid #32344a;
+}
+
+#footer #delete-btn {
+    background-color: #1a1b26;
+    padding: 10px 20px 10px 0;
+    color: #f7768e;
+    font-size: 0.95rem;
+    border: none;
+}
+
+#footer #cancel-btn {
+    background-color: #1a1b26;
+    border:solid 2px #32344a;
+    border-radius: 5px;
+    padding: 10px 20px;
+    margin-right: 10px;
+    font-size: 0.95rem;
+    color: #7aa2f7;
+}
+
+#footer #save-btn {
+    background-color: #7aa2f7;
+    border:solid 2px #7aa2f7;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    color: #1a1b26;
 }

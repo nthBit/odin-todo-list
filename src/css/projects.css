@@ -1,26 +1,28 @@
+/* ---------- Project header ---------- */
+
 #project-title {
     display: flex;
     align-items: center;
     justify-items: center;
-    margin: 49.5px 20px 10px 40px;
     gap: 15px;
+    margin: 49.5px 20px 10px 40px;
 }
 
 .project-colour-xl {
-    background-color: #7aa2f7;
-    border-radius: 2px;
-    height: 15px;
     width: 15px;
+    height: 15px;
+    border-radius: 2px;
+    background-color: #7aa2f7;
 }
 
 .project-title {
-    font-weight: 500;
     font-size: 1.9rem;
+    font-weight: 500;
     color: #c0caf5;
 }
 
 #project-counter {
-    margin: 0px 20px 30px 70px;
+    margin: 0 20px 30px 70px;
     font-size: 0.9rem;
     color: #787c99;
 }
@@ -29,18 +31,13 @@
     font-size: 0.7rem;
 }
 
+/* ---------- Todo row ---------- */
+
 .todo {
     display: grid;
-    align-items: center;
     grid-template: 40px / 5fr repeat(2, 1fr);
-    margin: 0px 60px 0px 60px;
-}
-
-.todo-colour {
-    border: #f7768e solid 2px;
-    border-radius: 4px;
-    height: 20px;
-    width: 20px;
+    align-items: center;
+    margin: 0 60px;
 }
 
 .todo > div {
@@ -48,46 +45,51 @@
     gap: 15px;
 }
 
+.todo-colour {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f7768e;
+    border-radius: 4px;
+}
+
 .todo > div > p:first-of-type {
     font-size: 1rem;
     color: #a9b1d6;
 }
 
-.todo > p:last-of-type {
+.todo > p:last-of-type,
+.todo time {
     font-family: "JetBrains Mono", monospace;
     font-optical-sizing: auto;
     font-weight: normal;
     font-style: normal;
-    color: #f7768e;
     font-size: 0.9rem;
+}
+
+.todo > p:last-of-type {
+    color: #f7768e;
 }
 
 .todo time {
     justify-self: end;
-    font-family: "JetBrains Mono", monospace;
-    font-optical-sizing: auto;
-    font-weight: normal;
-    font-style: normal;
-    font-size: 0.9rem;
     color: #787c99;
 }
+
+/* ---------- New todo ---------- */
 
 #new-todo {
     display: flex;
     align-items: center;
-    margin: 20px 0px 0px 66px;
     gap: 15px;
+    margin: 20px 0 0 66px;
 }
 
 #new-todo p {
     color: #787c99;
 }
 
-#new-todo > button:first-of-type {
-    margin-right: 6px;
-}
-
 #new-todo button {
+    border: none;
     background-color: #1a1b26;
     font-family: "Geist", sans-serif;
     font-optical-sizing: auto;
@@ -95,5 +97,8 @@
     font-style: normal;
     font-size: 0.9rem;
     color: #787c99;
-    border: none;
+}
+
+#new-todo > button:first-of-type {
+    margin-right: 6px;
 }
