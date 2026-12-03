@@ -1,11 +1,11 @@
 /* ---------- Typography ---------- */
 
 #header p,
-#todo-title label,
-#todo-discription label,
-#todo-date label,
-#todo-project label,
-#todo-notes label,
+#task-title label,
+#task-discription label,
+#task-date label,
+#task-project label,
+#task-notes label,
 #priority legend,
 #priority div label,
 #footer button,
@@ -18,8 +18,8 @@
     color: #787c99;
 }
 
-#todos input,
-#todos textarea {
+#tasks input,
+#tasks textarea {
     font-family: "Geist", sans-serif;
     font-optical-sizing: auto;
     font-weight: normal;
@@ -42,15 +42,15 @@
     padding: 15px 20px;
 }
 
-#todos {
+#tasks {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 }
 
-#todo-title,
-#todo-discription,
-#todo-notes,
+#task-title,
+#task-discription,
+#task-notes,
 #priority {
     display: flex;
     flex-direction: column;
@@ -62,29 +62,29 @@
     display: flex;
 }
 
-#todo-date,
-#todo-project {
+#task-date,
+#task-project {
     display: flex;
     flex-direction: column;
     gap: 8px;
     width: 50%;
 }
 
-#todo-date {
+#task-date {
     padding: 20px 5px 5px 20px;
 }
 
-#todo-project {
+#task-project {
     padding: 20px 20px 5px 5px;
 }
 
 /* ---------- Inputs ---------- */
 
-#todo-title input,
-#todo-discription textarea,
-#todo-notes textarea,
-#todo-date input,
-#todo-project input {
+#task-title input,
+#task-discription textarea,
+#task-notes textarea,
+#task-date input,
+#task-project input {
     border: 2px solid #32344a;
     border-radius: 5px;
     background-color: #16161e;
@@ -92,29 +92,29 @@
     padding: 15px;
 }
 
-#todo-title input {
+#task-title input {
     font-size: 1.4rem;
     height: 55px;
 }
 
-#todo-discription textarea,
-#todo-notes textarea {
+#task-discription textarea,
+#task-notes textarea {
     font-size: 0.9rem;
 }
 
-#todo-date input,
-#todo-project input {
+#task-date input,
+#task-project input {
     font-size: 1rem;
     height: 45px;
 }
 
-#todo-title input:focus,
-#todo-discription textarea:focus,
-#todo-notes textarea:focus {
+#task-title input:focus,
+#task-discription textarea:focus,
+#task-notes textarea:focus {
     outline: none;
 }
 
-#todo-date input::placeholder {
+#task-date input::placeholder {
     font-size: 1rem;
     color: #444b6a;
 }

@@ -21,7 +21,7 @@ body {
 
 #navbar,
 #projects,
-#todos {
+#tasks {
     height: calc(100vh - 20px);
     border: 2px solid #32344a;
     border-radius: 5px;
@@ -30,7 +30,7 @@ body {
 
 #navbar:hover,
 #projects:hover,
-#todos:hover {
+#tasks:hover {
     border: 2px solid #7aa2f7;
 }
 
@@ -47,7 +47,7 @@ body {
     margin: 10px 10px 10px 0;
 }
 
-#todos {
+#tasks {
     width: calc(100vw - 1200px);
     margin: 10px 10px 10px 0;
 }

@@ -1,28 +1,36 @@
-const colourSelection = ["#9ece6a", "#f7768e", "#e0af68", "#ad8ee6", "#449dab"];
-const randomColour = colourSelection[Math.floor(Math.random() * colourSelection.length)];
+const colourSelection = [
+    "#f7768e",
+    "#73daca",
+    "#9c3a7c",
+    "#e0af68",
+    "#7aa2f7",
+    "#ff9e64",
+    "#0db9d7",
+    "#c7416c",
+    "#9ece6a",
+    "#bb9af7",
+];
 
-class projectColour {
-    constructor(colour, name) {
+class ProjectColour {
+    constructor(colour) {
         this.colour = colour;
-        this.name = name;
+        this.html = this.render();
     }
 
-    // `<div class="project">
-    //     <div class="project-colour"></div>
-    //     <input type="text" name="name" placeholder="new project" maxlength="20" aria-label="Project name">
-    // </div>`
+    render() {
+        return `<div class="project">
+            <div class="project-colour" style="background-color: ${this.colour}"></div>
+            <input type="text" name="name" placeholder="enter project name" maxlength="20" aria-label="Project name">
+        </div>`;
+    }
 }
 
 const projectButton = document.querySelector("#new-project");
 const projectList = document.querySelector(".navbar-project");
-
+let colourCounter = 0;
 projectButton.addEventListener("click", (event) => {
     event.preventDefault();
-    projectList.insertAdjacentHTML("beforeend", `
-        <div class="project">
-            <div class="project-colour"></div>
-            <input type="text" name="name" placeholder="new project" maxlength="30" aria-label="Project name">
-        </div>
-    `);
+    const project = new ProjectColour(colourSelection[colourCounter]);
+    projectList.insertAdjacentHTML("beforeend", project.html);
+    colourCounter = (colourCounter >= 9) ? 0 : colourCounter + 1;
 });
-

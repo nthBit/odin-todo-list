@@ -1,14 +1,14 @@
 /* ---------- Typography ---------- */
 
 #navbar h1,
-#keybindings {
+#keybindings,
+#new-project button {
     font-family: "JetBrains Mono", monospace;
     font-optical-sizing: auto;
     font-weight: normal;
     font-style: normal;
 }
 
-#new-project button,
 .navbar-project input {
     font-family: "Geist", sans-serif;
     font-optical-sizing: auto;
@@ -31,7 +31,7 @@
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    margin: 20px;
+    margin: 20px 20px 15px 20px;
 }
 
 .navbar-project div {
@@ -44,7 +44,6 @@
     width: 12px;
     height: 12px;
     border-radius: 2px;
-    background-color: #7aa2f7;
 }
 
 .navbar-project input {
@@ -57,7 +56,11 @@
 
 .navbar-project input::placeholder {
     color: #a9b1d6;
-    opacity: 0.75;
+    opacity: 0.3;
+}
+
+.project {
+    margin-bottom: 10px;
 }
 
 /* ---------- New project ---------- */
@@ -65,8 +68,7 @@
 #new-project {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin: 0 20px 20px 22px;
+    margin: 0 20px 20px 28px;
 }
 
 #new-project p {
@@ -74,14 +76,18 @@
 }
 
 #new-project button {
-    border: none;
     background-color: #1a1b26;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     color: #787c99;
+    border: none;
+}
+
+#new-project:has(button:hover) button {
+    color: #7aa2f7;
 }
 
 #new-project > button:first-of-type {
-    margin-right: 2px;
+    padding-right: 17px;
 }
 
 /* ---------- Keybindings ---------- */

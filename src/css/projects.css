@@ -33,32 +33,32 @@
 
 /* ---------- Todo row ---------- */
 
-.todo {
+.task {
     display: grid;
     grid-template: 40px / 5fr repeat(2, 1fr);
     align-items: center;
     margin: 0 60px;
 }
 
-.todo > div {
+.task > div {
     display: flex;
     gap: 15px;
 }
 
-.todo-colour {
+.task-colour {
     width: 20px;
     height: 20px;
     border: 2px solid #f7768e;
     border-radius: 4px;
 }
 
-.todo > div > p:first-of-type {
+.task > div > p:first-of-type {
     font-size: 1rem;
     color: #a9b1d6;
 }
 
-.todo > p:last-of-type,
-.todo time {
+.task > p:last-of-type,
+.task time {
     font-family: "JetBrains Mono", monospace;
     font-optical-sizing: auto;
     font-weight: normal;
@@ -66,29 +66,29 @@
     font-size: 0.9rem;
 }
 
-.todo > p:last-of-type {
+.task > p:last-of-type {
     color: #f7768e;
 }
 
-.todo time {
+.task time {
     justify-self: end;
     color: #787c99;
 }
 
 /* ---------- New todo ---------- */
 
-#new-todo {
+#new-task {
     display: flex;
     align-items: center;
     gap: 15px;
     margin: 20px 0 0 66px;
 }
 
-#new-todo p {
+#new-task p {
     color: #787c99;
 }
 
-#new-todo button {
+#new-task button {
     border: none;
     background-color: #1a1b26;
     font-family: "Geist", sans-serif;
@@ -99,6 +99,6 @@
     color: #787c99;
 }
 
-#new-todo > button:first-of-type {
+#new-task > button:first-of-type {
     margin-right: 6px;
 }
