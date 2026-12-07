@@ -9,7 +9,8 @@
     font-style: normal;
 }
 
-.navbar-project input {
+.navbar-project input,
+.project-button {
     font-family: "Geist", sans-serif;
     font-optical-sizing: auto;
     font-weight: normal;
@@ -30,7 +31,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     margin: 20px 20px 15px 20px;
 }
 
@@ -44,9 +45,16 @@
     width: 12px;
     height: 12px;
     border-radius: 2px;
+    margin-bottom: 5px;
 }
 
-.navbar-project input {
+.project-input,
+.project-button {
+    margin-bottom: 5px;
+}
+
+.navbar-project input,
+.project-button {
     background-color: #1a1b26;
     color: #787c99;
     font-size: 0.95rem;
@@ -59,8 +67,9 @@
     opacity: 0.3;
 }
 
-.project {
-    margin-bottom: 10px;
+.navbar-project input:hover::placeholder {
+    color: #7aa2f7;
+    opacity: 0.6;
 }
 
 /* ---------- New project ---------- */
