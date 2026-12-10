@@ -1,20 +1,6 @@
-import { memory } from "./memory.js";
-
-const colourSelection = [
-    "#f7768e",
-    "#73daca",
-    "#9c3a7c",
-    "#e0af68",
-    "#7aa2f7",
-    "#ff9e64",
-    "#0db9d7",
-    "#c7416c",
-    "#9ece6a",
-    "#bb9af7",
-];
+import { memory, colourSelection } from "./memory.js";
 
 let incrementID = 0;
-
 function generateID() {
     incrementID += 1;
     return incrementID;
@@ -37,33 +23,47 @@ class NewProject {
 
 const projectButton = document.querySelector("#new-project");
 const projectList = document.querySelector(".navbar-project");
-let colourCounter = 0;
 
-projectButton.addEventListener("click", (e) => {
-    e.preventDefault();
+let colourCounter = 0;
+projectButton.addEventListener("click", () => {
     const project = new NewProject(colourSelection[colourCounter], generateID());
     projectList.insertAdjacentHTML("beforeend", project.html);
     colourCounter = (colourCounter >= 9) ? 0 : colourCounter + 1;
 });
 
 projectList.addEventListener("change", (e) => {
+    if (!e.target.matches('[id^="project-input-"]')) return;
 
-    const element = document.querySelector(`#${e.target.id}`);
     const projectID = e.target.id.replace("input-", "");
-    const projectName = e.target.value;
-    memory[projectID] = {project: `${projectName}`};
-
     const buttonID = e.target.id.replace("input-", "button-");
+    const projectName = e.target.value;
 
-    console.log(memory);
+    memory[projectID] = {name: projectName};
 
-    if (e.target.matches('[id^="project-input-"]')) {
-        element.remove();
-        const project = document.querySelector(`#${projectID}`);
-        const button = `<button id="${buttonID}" class="project-button" type="text" name="name" maxlength="30" aria-label="Project name">${projectName}</button>`;
-        project.insertAdjacentHTML("beforeend", button);
+    const project = document.querySelector(`#${projectID}`);
+    const button = document.createElement("button");
+    button.id = buttonID;
+    button.className = "project-button";
+    button.textContent = projectName;
 
-    } else {
-        return;
-    }
+    e.target.remove();
+    project.insertAdjacentElement("beforeend", button);
 });
+
+projectList.addEventListener("dblclick", (e) => {
+    if (!e.target.matches('[id^="project-button-"]')) return;
+
+    const newInput = document.createElement("input");
+    const projectNum = e.target.id.replace("button-", "");
+    const project = document.querySelector(`#${projectNum}`);
+    
+    e.target.remove();
+    project.insertAdjacentElement("beforeend", newInput);
+    // this is missing id, class, etc
+    // complete below to fix
+});
+
+// build a function that replaces render()
+// pass this function into NewProject
+// pass this fucntion into dblclick for the new project
+// no HTML inserting needed for this method

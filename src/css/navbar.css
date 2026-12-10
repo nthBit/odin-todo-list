@@ -67,9 +67,10 @@
     opacity: 0.3;
 }
 
-.navbar-project input:hover::placeholder {
+.navbar-project input:hover::placeholder,
+.project-button:hover {
     color: #7aa2f7;
-    opacity: 0.6;
+    opacity: 0.8;
 }
 
 /* ---------- New project ---------- */
@@ -93,6 +94,7 @@
 
 #new-project:has(button:hover) button {
     color: #7aa2f7;
+    opacity: 0.8;
 }
 
 #new-project > button:first-of-type {
