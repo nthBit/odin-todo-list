@@ -31,6 +31,14 @@ function projectInput(id) {
     return newInput;
 }
 
+function createButton(id, name) {
+    const button = document.createElement("button");
+    button.id = id;
+    button.className = "project-button";
+    button.textContent = name;
+    return button;
+}
+
 class NewProject {
     constructor(id, colour) {
         this.id = id;
@@ -64,17 +72,12 @@ projectList.addEventListener("change", (e) => {
     const projectID = e.target.id.replace("input-", "");
     const buttonID = e.target.id.replace("input-", "button-");
     const projectName = e.target.value;
-
+    const project = document.querySelector(`#${projectID}`);
+    
     memory[projectID] = {name: projectName};
 
-    const project = document.querySelector(`#${projectID}`);
-    const button = document.createElement("button");
-    button.id = buttonID;
-    button.className = "project-button";
-    button.textContent = projectName;
-
     e.target.remove();
-    project.insertAdjacentElement("beforeend", button);
+    project.insertAdjacentElement("beforeend", createButton(buttonID, projectName));
 });
 
 projectList.addEventListener("dblclick", (e) => {
