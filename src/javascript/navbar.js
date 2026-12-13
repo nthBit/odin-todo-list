@@ -2,22 +2,49 @@ import { memory, colourSelection } from "./memory.js";
 
 let incrementID = 0;
 function generateID() {
-    incrementID += 1;
-    return incrementID;
+    return ++incrementID;
+}
+
+function projectDiv(id) {
+    const newDiv = document.createElement("div");
+    newDiv.id = id;
+    return newDiv;
+}
+
+function colourDiv(id, colour) {
+    const newColourDiv = document.createElement("div");
+    newColourDiv.id = id;
+    newColourDiv.className = "project-colour";
+    newColourDiv.style = colour;
+    return newColourDiv;
+}
+
+function projectInput(id) {
+    const newInput = document.createElement("input");
+    newInput.id = id;
+    newInput.className = "project-input";
+    newInput.type = "text";
+    newInput.name = "name";
+    newInput.placeholder = "enter project name";
+    newInput.maxLength = "30";
+    newInput.ariaLabel = "Project name";
+    return newInput;
 }
 
 class NewProject {
-    constructor(colour, id) {
-        this.colour = colour;
+    constructor(id, colour) {
         this.id = id;
-        this.html = this.render();
+        this.colour = colour;
+        this.element = this.render();
     }
 
     render() {
-        return `<div id="project-${this.id}">
-            <div id="project-colour-${this.id}" class="project-colour" style="background-color: ${this.colour}"></div>
-            <input id="project-input-${this.id}" class="project-input" type="text" name="name" placeholder="enter project name" maxlength="30" aria-label="Project name">
-        </div>`;
+        const outerDiv = projectDiv(`project-${this.id}`);
+        const innerDiv = colourDiv(`project-colour-${this.id}`, `background-color: ${this.colour}`);
+        const innerInput = projectInput(`project-input-${this.id}`);
+
+        outerDiv.append(innerDiv, innerInput);
+        return outerDiv;
     }
 }
 
@@ -26,8 +53,8 @@ const projectList = document.querySelector(".navbar-project");
 
 let colourCounter = 0;
 projectButton.addEventListener("click", () => {
-    const project = new NewProject(colourSelection[colourCounter], generateID());
-    projectList.insertAdjacentHTML("beforeend", project.html);
+    const project = new NewProject(generateID(), colourSelection[colourCounter]);
+    projectList.insertAdjacentElement("beforeend", project.element);
     colourCounter = (colourCounter >= 9) ? 0 : colourCounter + 1;
 });
 
@@ -53,17 +80,10 @@ projectList.addEventListener("change", (e) => {
 projectList.addEventListener("dblclick", (e) => {
     if (!e.target.matches('[id^="project-button-"]')) return;
 
-    const newInput = document.createElement("input");
     const projectNum = e.target.id.replace("button-", "");
+    const projectID = e.target.id.replace("project-button-", "");
     const project = document.querySelector(`#${projectNum}`);
     
     e.target.remove();
-    project.insertAdjacentElement("beforeend", newInput);
-    // this is missing id, class, etc
-    // complete below to fix
+    project.insertAdjacentElement("beforeend", projectInput(`project-input-${projectID}`));
 });
-
-// build a function that replaces render()
-// pass this function into NewProject
-// pass this fucntion into dblclick for the new project
-// no HTML inserting needed for this method
