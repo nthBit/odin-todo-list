@@ -1,37 +1,37 @@
 import { memory, colourSelection } from "./memory.js";
 
-let incrementID = 0;
+let lastID = 0;
 function generateID() {
-    return ++incrementID;
+    return ++lastID;
 }
 
-function projectDiv(id) {
-    const newDiv = document.createElement("div");
-    newDiv.id = id;
-    return newDiv;
+function createProjectDiv(id) {
+    const div = document.createElement("div");
+    div.id = id;
+    return div;
 }
 
-function colourDiv(id, colour) {
-    const newColourDiv = document.createElement("div");
-    newColourDiv.id = id;
-    newColourDiv.className = "project-colour";
-    newColourDiv.style = colour;
-    return newColourDiv;
+function createColourDiv(id, colour) {
+    const swatch = document.createElement("div");
+    swatch.id = id;
+    swatch.className = "project-colour";
+    swatch.style.backgroundColor = colour;
+    return swatch;
 }
 
-function projectInput(id) {
-    const newInput = document.createElement("input");
-    newInput.id = id;
-    newInput.className = "project-input";
-    newInput.type = "text";
-    newInput.name = "name";
-    newInput.placeholder = "enter project name";
-    newInput.maxLength = 30;
-    newInput.ariaLabel = "Project name";
-    return newInput;
+function createProjectInput(id) {
+    const input = document.createElement("input");
+    input.id = id;
+    input.className = "project-input";
+    input.type = "text";
+    input.name = "name";
+    input.placeholder = "enter project name";
+    input.maxLength = 30;
+    input.ariaLabel = "Project name";
+    return input;
 }
 
-function createButton(id, name) {
+function createProjectButton(id, name) {
     const button = document.createElement("button");
     button.id = id;
     button.className = "project-button";
@@ -39,7 +39,7 @@ function createButton(id, name) {
     return button;
 }
 
-class NewProject {
+class Project {
     constructor(id, colour) {
         this.id = id;
         this.colour = colour;
@@ -47,23 +47,23 @@ class NewProject {
     }
 
     render() {
-        const outerDiv = projectDiv(`project-${this.id}`);
-        const innerDiv = colourDiv(`project-colour-${this.id}`, `background-color: ${this.colour}`);
-        const innerInput = projectInput(`project-input-${this.id}`);
+        const container = createProjectDiv(`project-${this.id}`);
+        const swatch = createColourDiv(`project-colour-${this.id}`, this.colour);
+        const input = createProjectInput(`project-input-${this.id}`);
 
-        outerDiv.append(innerDiv, innerInput);
-        return outerDiv;
+        container.append(swatch, input);
+        return container;
     }
 }
 
-const projectButton = document.querySelector("#new-project");
+const newProjectButton = document.querySelector("#new-project");
 const projectList = document.querySelector(".navbar-project");
 
-let colourCounter = 0;
-projectButton.addEventListener("click", () => {
-    const project = new NewProject(generateID(), colourSelection[colourCounter]);
-    projectList.append(project.element);
-    colourCounter = (colourCounter + 1) % colourSelection.length;
+let colourIndex = 0;
+newProjectButton.addEventListener("click", () => {
+    const newProject = new Project(generateID(), colourSelection[colourIndex]);
+    projectList.append(newProject.element);
+    colourIndex = (colourIndex + 1) % colourSelection.length;
 });
 
 projectList.addEventListener("change", (e) => {
@@ -72,21 +72,21 @@ projectList.addEventListener("change", (e) => {
     const projectID = e.target.id.replace("input-", "");
     const buttonID = e.target.id.replace("input-", "button-");
     const projectName = e.target.value;
-    const project = document.querySelector(`#${projectID}`);
+    const projectEl = document.querySelector(`#${projectID}`);
     
     memory[projectID] = {name: projectName};
 
     e.target.remove();
-    project.append(createButton(buttonID, projectName));
+    projectEl.append(createProjectButton(buttonID, projectName));
 });
 
 projectList.addEventListener("dblclick", (e) => {
     if (!e.target.matches('[id^="project-button-"]')) return;
 
-    const projectNum = e.target.id.replace("button-", "");
-    const num = e.target.id.replace("project-button-", "");
-    const project = document.querySelector(`#${projectNum}`);
+    const projectID = e.target.id.replace("button-", "");
+    const idNumber = e.target.id.replace("project-button-", "");
+    const projectEl = document.querySelector(`#${projectID}`);
     
     e.target.remove();
-    project.append(projectInput(`project-input-${num}`));
+    projectEl.append(createProjectInput(`project-input-${idNumber}`));
 });
