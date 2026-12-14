@@ -26,7 +26,7 @@ function projectInput(id) {
     newInput.type = "text";
     newInput.name = "name";
     newInput.placeholder = "enter project name";
-    newInput.maxLength = "30";
+    newInput.maxLength = 30;
     newInput.ariaLabel = "Project name";
     return newInput;
 }
@@ -62,7 +62,7 @@ const projectList = document.querySelector(".navbar-project");
 let colourCounter = 0;
 projectButton.addEventListener("click", () => {
     const project = new NewProject(generateID(), colourSelection[colourCounter]);
-    projectList.insertAdjacentElement("beforeend", project.element);
+    projectList.append(project.element);
     colourCounter = (colourCounter >= 9) ? 0 : colourCounter + 1;
 });
 
@@ -77,7 +77,7 @@ projectList.addEventListener("change", (e) => {
     memory[projectID] = {name: projectName};
 
     e.target.remove();
-    project.insertAdjacentElement("beforeend", createButton(buttonID, projectName));
+    project.append(createButton(buttonID, projectName));
 });
 
 projectList.addEventListener("dblclick", (e) => {
@@ -88,5 +88,5 @@ projectList.addEventListener("dblclick", (e) => {
     const project = document.querySelector(`#${projectNum}`);
     
     e.target.remove();
-    project.insertAdjacentElement("beforeend", projectInput(`project-input-${projectID}`));
+    project.append(projectInput(`project-input-${projectID}`));
 });
