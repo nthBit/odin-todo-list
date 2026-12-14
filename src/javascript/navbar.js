@@ -63,7 +63,7 @@ let colourCounter = 0;
 projectButton.addEventListener("click", () => {
     const project = new NewProject(generateID(), colourSelection[colourCounter]);
     projectList.append(project.element);
-    colourCounter = (colourCounter >= 9) ? 0 : colourCounter + 1;
+    colourCounter = (colourCounter + 1) % colourSelection.length;
 });
 
 projectList.addEventListener("change", (e) => {
@@ -84,9 +84,9 @@ projectList.addEventListener("dblclick", (e) => {
     if (!e.target.matches('[id^="project-button-"]')) return;
 
     const projectNum = e.target.id.replace("button-", "");
-    const projectID = e.target.id.replace("project-button-", "");
+    const num = e.target.id.replace("project-button-", "");
     const project = document.querySelector(`#${projectNum}`);
     
     e.target.remove();
-    project.append(projectInput(`project-input-${projectID}`));
+    project.append(projectInput(`project-input-${num}`));
 });
