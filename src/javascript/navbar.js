@@ -1,3 +1,4 @@
+export { createProjectDiv, createColourDiv, projectList };
 import { memory, colourSelection } from "./memory.js";
 
 let lastID = 0;
@@ -11,10 +12,10 @@ function createProjectDiv(id) {
     return div;
 }
 
-function createColourDiv(id, colour) {
+function createColourDiv(id, type, colour) {
     const swatch = document.createElement("div");
     swatch.id = id;
-    swatch.className = "project-colour";
+    swatch.className = type;
     swatch.style.backgroundColor = colour;
     return swatch;
 }
@@ -48,7 +49,7 @@ class Project {
 
     render() {
         const container = createProjectDiv(`project-${this.id}`);
-        const swatch = createColourDiv(`project-colour-${this.id}`, this.colour);
+        const swatch = createColourDiv(`project-colour-${this.id}`, "project-colour", this.colour);
         const input = createProjectInput(`project-input-${this.id}`);
 
         container.append(swatch, input);
