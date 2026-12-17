@@ -1,24 +1,25 @@
 /* ---------- Project header ---------- */
 
-#project-title {
+#projects > div {
     display: flex;
-    align-items: center;
-    justify-items: center;
-    gap: 15px;
-    margin: 49.5px 20px 10px 40px;
-}
-
-.project-colour-xl {
-    width: 15px;
-    height: 15px;
-    border-radius: 2px;
-    background-color: #7aa2f7;
 }
 
 .project-title {
-    font-size: 1.9rem;
-    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-items: center;
+    margin: 20px 20px 20px 10px;
+    font-size: 1.7rem;
+    font-weight: 400;
     color: #c0caf5;
+}
+
+.project-colour-xl {
+    align-self: center;
+    margin: 20px 10px 20px 20px;
+    border-radius: 2px;
+    width: 15px;
+    height: 15px;
 }
 
 #project-counter {
@@ -31,7 +32,7 @@
     font-size: 0.7rem;
 }
 
-/* ---------- Todo row ---------- */
+/* ---------- Task row ---------- */
 
 .task {
     display: grid;

@@ -27,13 +27,13 @@ projectList.addEventListener("change", (e) => {
 
     if (!activeProject.hasChildNodes()) {
         activeProject.append(createProjectDiv(projectID));
-        activeProject.firstChild.prepend(swatchXL);
-        activeProject.firstChild.prepend(projectTitle);
+        activeProject.firstChild.append(swatchXL);
+        activeProject.firstChild.append(projectTitle);
     } else {
         activeProject.firstChild.remove();
         activeProject.append(createProjectDiv(projectID));
-        activeProject.firstChild.prepend(swatchXL);
-        activeProject.firstChild.prepend(projectTitle);
+        activeProject.firstChild.append(swatchXL);
+        activeProject.firstChild.append(projectTitle);
     }
 });
 
