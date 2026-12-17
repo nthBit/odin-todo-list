@@ -84,7 +84,7 @@
 #task-discription textarea,
 #task-notes textarea,
 #task-date input,
-#task-project input {
+#task-project select {
     border: 2px solid #32344a;
     border-radius: 5px;
     background-color: #16161e;
@@ -103,8 +103,9 @@
 }
 
 #task-date input,
-#task-project input {
+#task-project select {
     font-size: 1rem;
+    padding: 4px 15px;
     height: 45px;
 }
 

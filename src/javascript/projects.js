@@ -1,6 +1,8 @@
 import { memory, colourSelection } from "./memory.js";
 import { createProjectDiv, createColourDiv, projectList } from "./navbar.js";
 
+const activeProject = document.querySelector("#projects");
+
 function createProjectTitle(id, text) {
     const title = document.createElement("p");
     title.id = id;
@@ -9,7 +11,11 @@ function createProjectTitle(id, text) {
     return title;
 }
 
-const activeProject = document.querySelector("#projects");
+function appendElements(id, swatch, title) {
+    activeProject.append(createProjectDiv(id));
+    activeProject.firstChild.append(swatch);
+    activeProject.firstChild.append(title);
+}
 
 projectList.addEventListener("change", (e) => {
     if (!e.target.matches('[id^="project-input-"]')) return;
@@ -22,39 +28,12 @@ projectList.addEventListener("change", (e) => {
     const colour = projectColour.style.backgroundColor;
     const swatchXL = createColourDiv(`project-colour-${idNumber}`, "project-colour-xl", colour);
 
-    // const projectName = document.querySelector(".");
     const projectTitle = createProjectTitle(`project-title-${idNumber}`, e.target.value);
 
     if (!activeProject.hasChildNodes()) {
-        activeProject.append(createProjectDiv(projectID));
-        activeProject.firstChild.append(swatchXL);
-        activeProject.firstChild.append(projectTitle);
+        appendElements(projectID, swatchXL, projectTitle);
     } else {
         activeProject.firstChild.remove();
-        activeProject.append(createProjectDiv(projectID));
-        activeProject.firstChild.append(swatchXL);
-        activeProject.firstChild.append(projectTitle);
+        appendElements(projectID, swatchXL, projectTitle);
     }
 });
-
-
-//         <!-- <div id="project-title">
-//             <div class="project-colour-xl"></div>
-//             <p class="project-title">Test Project</p>
-//         </div> -->
-
-//         <!-- <div id="project-counter">5 open <span id="bullet-point">•</span> next due tomorrow</div> -->
-
-//         <!-- <div class="task">
-//             <div>
-//                 <div class="task-colour"></div>
-//                 <p>Test todo for my project</p>
-//             </div>
-//             <p>high</p>
-//             <time datetime="26-11-26">26 Nov 2026</time>
-//         </div> -->
-// <!-- 
-//         <div id="new-task">
-//             <button>+</button>
-//             <button>New task</button>
-//         </div> -->
